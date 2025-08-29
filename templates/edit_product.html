@@ -1,0 +1,25 @@
+{% extends "base.html" %} {% block title %}Edit Product{% endblock %} {% block
+content %}
+<h3>Edit Product</h3>
+<form method="POST" enctype="multipart/form-data">
+  <input
+    class="form-control mb-2"
+    type="text"
+    name="name"
+    value="{{product[1]}}"
+    required
+  />
+  <textarea class="form-control mb-2" name="description">
+{{product[2]}}</textarea
+  >
+  {% if product[3] %}
+  <p>Current Image:</p>
+  <img
+    src="{{ url_for('static', filename='uploads/' ~ product[3]) }}"
+    width="100"
+  />
+  {% endif %}
+  <input class="form-control mb-2" type="file" name="image" />
+  <button class="btn btn-success">Update</button>
+</form>
+{% endblock %}
